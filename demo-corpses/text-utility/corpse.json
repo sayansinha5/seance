@@ -1,0 +1,5 @@
+{
+  "name": "textutil (Python 2 text utility)",
+  "description": "A tiny abandoned Python 2 text-utility script: word statistics, shouting, truncation.",
+  "legacy_type": "python2"
+}

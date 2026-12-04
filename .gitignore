@@ -1,0 +1,78 @@
+# NOTE: .kiro/ must stay tracked (hackathon requirement). Do not ignore it.
+
+# ---- Secrets -------------------------------------------------------------
+# Every env file (backend/.env, frontend/.env, ...) is ignored; only the
+# committed templates are tracked.
+.env
+.env.*
+*.env
+!.env.example
+!*.env.example
+
+frontend/.env
+backend/.env
+
+# Keys, certificates and credential files
+*.pem
+*.key
+*.crt
+*.p12
+*.pfx
+*.jks
+*.keystore
+id_rsa*
+id_ed25519*
+*.secret
+secrets/
+credentials*.json
+service-account*.json
+
+# ---- Python --------------------------------------------------------------
+__pycache__/
+*.py[cod]
+*.egg-info/
+.eggs/
+build/
+.venv/
+venv/
+env/
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+.coverage
+.coverage.*
+htmlcov/
+.deepeval/
+
+# ---- Node / frontend -----------------------------------------------------
+node_modules/
+dist/
+.vite/
+.vitest-cache/
+coverage/
+*.tsbuildinfo
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# ---- Local data, logs and scratch files ----------------------------------
+*.db
+*.sqlite
+*.sqlite3
+*.log
+*.tmp
+*.err
+out.txt
+
+# ---- OS / editor ---------------------------------------------------------
+.DS_Store
+Thumbs.db
+desktop.ini
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+

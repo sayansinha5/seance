@@ -1,0 +1,28 @@
+# Python caches and virtualenvs
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.hypothesis/
+.ruff_cache/
+.mypy_cache/
+.venv/
+venv/
+
+# Secrets: never bake env files into the image (compose injects them at runtime)
+.env
+.env.*
+*.env
+!.env.example
+
+# Compose file is for running the stack, not part of the image
+docker-compose.yml
+
+# Local data, logs and editor files
+*.db
+*.sqlite3
+*.log
+*.err
+out.txt
+.DS_Store
+.idea/
+.vscode/

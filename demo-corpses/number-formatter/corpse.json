@@ -1,0 +1,5 @@
+{
+  "name": "formatter (Python 2 date/number formatter)",
+  "description": "An abandoned Python 2 date and number formatter: rounding, percentages, durations, leap years.",
+  "legacy_type": "python2"
+}

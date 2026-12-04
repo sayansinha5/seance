@@ -1,0 +1,5 @@
+{
+  "name": "cart.js (jQuery cart-total calculator)",
+  "description": "An abandoned jQuery 1.4 shopping-cart total calculator with live/bind handlers and a $.ajax checkout.",
+  "legacy_type": "jquery"
+}

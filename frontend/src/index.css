@@ -1,0 +1,269 @@
+@import "tailwindcss";
+
+/*
+ * Séance design tokens (design.md, Frontend Design). Single source of truth:
+ * every value below becomes a utility (bg-crypt, text-bone, font-display, ...)
+ * and a CSS variable (var(--color-crypt)). `static` always emits the variables,
+ * so the plain-CSS :root aliases further down can reference them.
+ * Fonts are loaded from Google Fonts in index.html; system fonts are fallbacks.
+ */
+@theme static {
+  /* Legacy names used by components, mapped to the moonlit green palette. */
+  --color-bone: #EDF2EA; /* Bone White: primary text */
+  --color-crypt: #050705; /* Pitch Abyss: base background (also text on primary fills) */
+  --color-moss: #2A3B24; /* Fogged Olive: borders, dividers, subtle fills */
+  --color-spectral: #BCEB94; /* Moonlight Glow: links, ghost buttons, focus rings, progress */
+  --color-blood: #732222; /* Danger border: error borders and fills */
+
+  /* Palette tokens. */
+  --color-abyss: #050705;
+  --color-surface: #10170E; /* Crypt Slate */
+  --color-surface-hover: #192416; /* Moss Shadow */
+  --color-border: #2A3B24;
+  --color-primary: #A3D977;
+  --color-primary-hover: #BCEB94;
+  --color-primary-active: #7FB356;
+  --color-primary-foreground: #081204;
+  --color-primary-glow: rgba(163, 217, 119, 0.15);
+  --color-secondary: #23331D;
+  --color-secondary-hover: #2F4527;
+  --color-secondary-text: #D8E8CE;
+  --color-secondary-border: #3B5431;
+  --color-ghost: #A3D977;
+  --color-ghost-hover: rgba(163, 217, 119, 0.12);
+  --color-ghost-hover-border: #BCEB94;
+  --color-link: #9EB096;
+  --color-link-hover: #D4F5B8;
+  --color-content: #EDF2EA;
+  --color-content-secondary: #9BA894;
+  --color-content-muted: #5A6655;
+  --color-success: #6EE787;
+  --color-success-bg: rgba(110, 231, 135, 0.14);
+  --color-success-border: #296E38;
+  --color-warning: #F2A93B;
+  --color-warning-bg: rgba(242, 169, 59, 0.14);
+  --color-warning-border: #7A5012;
+  --color-danger: #E85D5D;
+  --color-danger-bg: rgba(232, 93, 93, 0.14);
+  --color-danger-border: #732222;
+  --color-info: #5CC8D7;
+  --color-info-bg: rgba(92, 200, 215, 0.14);
+  --color-info-border: #1E5C66;
+  /* Existing text-red-300 / text-red-400 error text uses the Danger color (AA on crypt). */
+  --color-red-300: #E85D5D;
+  --color-red-400: #E85D5D;
+
+  /* Spooky display face for headings, standard UI text, and logs/code. */
+  --font-display: "Freckle Face", "Palatino Linotype", Palatino, Georgia, serif;
+  --font-body: Inter, ui-sans-serif, system-ui, "Segoe UI", Roboto, sans-serif;
+  --font-mono: "Fira Code", ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+
+  /* Gradients (not utilities in v4; use via var() when needed). */
+  --gradient-primary: linear-gradient(135deg, #BCEB94 0%, #7FB356 100%);
+  --gradient-moonlight: linear-gradient(90deg, #E2F8CF 0%, #A3D977 50%, #6A9948 100%);
+  --gradient-surface: linear-gradient(180deg, rgba(25, 36, 22, 0.85) 0%, rgba(10, 14, 9, 0.95) 100%);
+  --gradient-footer-fade: linear-gradient(180deg, #050705 0%, rgba(5, 7, 5, 0) 100%);
+}
+
+@layer components {
+  .landing-fog {
+    background: radial-gradient(ellipse at 50% 0%, var(--primary-glow), transparent 70%);
+    animation: landing-drift 12s ease-in-out infinite alternate;
+  }
+  .landing-candle {
+    animation: landing-flicker 2.4s ease-in-out infinite;
+  }
+  @keyframes landing-drift {
+    from { opacity: 0.5; transform: translateY(0); }
+    to { opacity: 1; transform: translateY(8px); }
+  }
+  @keyframes landing-flicker {
+    0%, 100% { opacity: 1; }
+    45% { opacity: 0.7; }
+    60% { opacity: 0.95; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .landing-fog,
+    .landing-candle {
+      animation: none;
+    }
+  }
+}
+
+/* The login and register card rises into place when the page opens. (The global reduced-motion rule
+   below turns every animation off, which leaves the card simply shown.) */
+@keyframes auth-rise {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: none; }
+}
+.auth-rise {
+  animation: auth-rise 0.6s ease-out both;
+}
+
+/* The planchette on the Summon page's ouija board glides from one end of the letters to the other and
+   back while a summoning is under way. It rests at the left end otherwise (and when the visitor
+   prefers reduced motion, because the global rule below turns animation off). */
+@keyframes planchette-glide {
+  0%, 100% { left: 0.5rem; }
+  50% { left: calc(100% - 3rem); }
+}
+.planchette-glide {
+  animation: planchette-glide 2.4s ease-in-out infinite;
+}
+
+@layer base {
+  :root {
+    /* Short aliases of the @theme tokens above (no duplicated values). */
+    --bg-base: var(--color-crypt);
+    --bg-surface: var(--color-surface);
+    --bg-surface-hover: var(--color-surface-hover);
+    --border-subtle: var(--color-border);
+
+    --primary: var(--color-primary);
+    --primary-hover: var(--color-primary-hover);
+    --primary-active: var(--color-primary-active);
+    --primary-foreground: var(--color-primary-foreground);
+    --primary-glow: var(--color-primary-glow);
+
+    --secondary-bg: var(--color-secondary);
+    --secondary-hover: var(--color-secondary-hover);
+    --secondary-text: var(--color-secondary-text);
+    --ghost-hover: var(--color-ghost-hover);
+
+    --text-primary: var(--color-content);
+    --text-secondary: var(--color-content-secondary);
+    --text-muted: var(--color-content-muted);
+
+    --success: var(--color-success);
+    --warning: var(--color-warning);
+    --danger: var(--color-danger);
+    --info: var(--color-info);
+  }
+  /* Tailwind v4 preflight no longer sets a pointer cursor on buttons; keep the v3 behavior. */
+  button:not(:disabled),
+  [role="button"]:not(:disabled) {
+    cursor: pointer;
+  }
+  html,
+  body,
+  #root {
+    min-height: 100%;
+  }
+  body {
+    @apply bg-crypt text-bone font-body antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display;
+  }
+  /* Visible keyboard focus everywhere; components may add their own ring on top. */
+  :focus-visible {
+    outline: 2px solid var(--primary-hover);
+    outline-offset: 2px;
+  }
+  pre {
+    max-width: 100%;
+    overflow-x: auto;
+  }
+  table {
+    max-width: 100%;
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    left: 0.5rem;
+    top: -4rem;
+    z-index: 50;
+    border-radius: 0.25rem;
+    background: var(--primary);
+    color: var(--primary-foreground);
+    padding: 0.5rem 1rem;
+    font-weight: 600;
+  }
+  .skip-link:focus {
+    top: 0.5rem;
+  }
+}
+
+/* Global reduced-motion guard: no animation, transition or smooth scrolling. */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* Candle animations (CandleProgress). Disabled unless the user allows motion. */
+@keyframes candle-flicker {
+  0%, 100% { transform: scale(1) rotate(-1deg); opacity: 1; }
+  30% { transform: scale(1.1, 0.92) rotate(2deg); opacity: 0.85; }
+  60% { transform: scale(0.94, 1.08) rotate(-2deg); opacity: 0.95; }
+}
+@keyframes candle-flare {
+  0% { transform: scale(1); box-shadow: 0 0 0 0 rgba(163, 217, 119, 0.8); }
+  50% { transform: scale(1.6); box-shadow: 0 0 14px 6px rgba(163, 217, 119, 0.6); }
+  100% { transform: scale(1); box-shadow: 0 0 6px 2px rgba(163, 217, 119, 0.4); }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .candle-flicker { animation: candle-flicker 1.2s ease-in-out infinite; }
+  .candle-flare { animation: candle-flare 0.8s ease-out 1; }
+}
+
+/*
+ * Pumpkins (PumpkinProgress): one per ritual step on a summon's page.
+ *   pending: the black-and-white pumpkin, unlit (the step has not started)
+ *   active:  the colour pumpkin with a glow that pulses and flickers (the step is running)
+ *   done:    the colour pumpkin with a steady glow (the pulsing stops; a single flare plays once)
+ *   failed:  the black-and-white pumpkin with a red glow
+ * Under reduced motion the global rule above removes every animation. The resting glow below still
+ * shows, so each state stays readable.
+ */
+.pumpkin {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.pumpkin-img {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  user-select: none;
+}
+.pumpkin-halo {
+  position: absolute;
+  inset: -30%;
+  border-radius: 9999px;
+  pointer-events: none;
+  background: radial-gradient(circle, rgba(163, 217, 119, 0.55) 0%, rgba(163, 217, 119, 0.2) 42%, transparent 70%);
+}
+.pumpkin-pending .pumpkin-img { opacity: 0.8; }
+.pumpkin-active .pumpkin-halo { opacity: 0.8; animation: pumpkin-pulse 1.8s ease-in-out infinite; }
+.pumpkin-active .pumpkin-img { animation: pumpkin-flicker 2.4s ease-in-out infinite; }
+.pumpkin-done .pumpkin-halo { opacity: 0.5; animation: pumpkin-flare 0.9s ease-out 1; }
+.pumpkin-done .pumpkin-img { filter: drop-shadow(0 0 7px rgba(163, 217, 119, 0.55)); }
+.pumpkin-failed .pumpkin-halo {
+  opacity: 0.55;
+  background: radial-gradient(circle, rgba(232, 93, 93, 0.5) 0%, rgba(232, 93, 93, 0.16) 42%, transparent 70%);
+}
+@keyframes pumpkin-pulse {
+  0%, 100% { opacity: 0.4; transform: scale(0.88); }
+  50% { opacity: 1; transform: scale(1.18); }
+}
+@keyframes pumpkin-flicker {
+  0%, 100% { filter: brightness(1) drop-shadow(0 0 8px rgba(163, 217, 119, 0.6)); }
+  40% { filter: brightness(1.15) drop-shadow(0 0 15px rgba(188, 235, 148, 0.9)); }
+  70% { filter: brightness(0.96) drop-shadow(0 0 6px rgba(163, 217, 119, 0.45)); }
+}
+@keyframes pumpkin-flare {
+  0% { opacity: 0; transform: scale(0.6); }
+  40% { opacity: 1; transform: scale(1.4); }
+  100% { opacity: 0.5; transform: scale(1); }
+}

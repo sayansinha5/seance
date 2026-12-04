@@ -1,0 +1,16 @@
+FINDSTR: /a ignored
+FINDSTR: // ignored
+FINDSTR: /\ ignored
+FINDSTR: /  ignored
+FINDSTR: /c ignored
+FINDSTR: /\ ignored
+FINDSTR: /* ignored
+FINDSTR: /. ignored
+FINDSTR: /j ignored
+FINDSTR: /  ignored
+FINDSTR: /c ignored
+FINDSTR: /\ ignored
+FINDSTR: /* ignored
+FINDSTR: /. ignored
+FINDSTR: /j ignored
+FINDSTR: /  ignored

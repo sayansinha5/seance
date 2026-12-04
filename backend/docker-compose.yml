@@ -1,0 +1,110 @@
+# Backend stack: MySQL + FastAPI backend, plus build-only services that build
+# the three sandbox images (seance-py2, seance-py3, seance-node). The frontend
+# is NOT dockerized; run it with `npm run dev` in frontend/ (see README).
+#
+# Run from backend/:          docker compose up --build -d
+# or from the repo root:      docker compose -f backend/docker-compose.yml up --build -d
+#
+# All credentials come from backend/.env (copy backend/.env.example) through
+# `env_file`. Nothing secret is stored in this file. Compose also reads
+# backend/.env (the .env next to this file) for the two ${...} host ports
+# below, which fall back to 3306 / 8000.
+#
+# MYSQL_USER / MYSQL_PASSWORD / MYSQL_DATABASE / MYSQL_ROOT_PASSWORD are applied
+# by the mysql image ONLY when its data volume is first created. Changing them
+# later does not change the existing database (see README).
+#
+# Note: env_file hands the whole backend/.env to each service, so the mysql
+# container also sees the other variables (including LLM_API_KEY). It does not
+# use them and has no network path to anything but the backend.
+
+# Fixed project name: keeps the container, network and volume names
+# (seance-*, seance_mysql_data) the same as when this file lived in the root.
+name: seance
+
+services:
+  mysql:
+    image: mysql:8.0
+    env_file:
+      - .env
+    ports:
+      # Loopback only, for host tools. MYSQL_PORT is the host-side port.
+      - "127.0.0.1:${MYSQL_PORT:-3306}:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      # MYSQL_PWD keeps the root password off the command line. $$ is resolved
+      # inside the container, so compose needs no value for it.
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_ROOT_PASSWORD\" mysqladmin ping -h 127.0.0.1 -uroot --silent"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  backend:
+    build: .
+    env_file:
+      - .env
+    environment:
+      # Inside the compose network the database is always mysql:3306. These
+      # override MYSQL_HOST / MYSQL_PORT from backend/.env, which are meant for
+      # tools run on the host. DATABASE_URL is blanked so the URL is always built
+      # from the MYSQL_* parts (blank counts as unset).
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      DATABASE_URL: ""
+      # Sandbox code dirs are bind-mounted by the HOST daemon, so the working
+      # directory must exist at the same path on the host and in this container.
+      TMPDIR: /tmp/seance-work
+    depends_on:
+      mysql:
+        condition: service_healthy
+      # The sandbox images must exist before the backend can verify anything.
+      sandbox-py2:
+        condition: service_completed_successfully
+      sandbox-py3:
+        condition: service_completed_successfully
+      sandbox-node:
+        condition: service_completed_successfully
+    ports:
+      - "${BACKEND_PORT:-8000}:8000"
+    volumes:
+      # Docker socket lets the backend launch network-less sandbox containers.
+      - /var/run/docker.sock:/var/run/docker.sock
+      # Same-path share for sandbox working directories (see TMPDIR above).
+      - /tmp/seance-work:/tmp/seance-work
+      # Demo corpses, served by GET /api/demo-corpses and summons with demo_id.
+      - ../demo-corpses:/srv/demo-corpses:ro
+
+  # Build-only services for the three sandbox images. The backend starts
+  # containers from these images itself (`docker run seance-py2 ...`), so here
+  # they only need to be built and tagged. Each container runs `true` and exits
+  # straight away; the backend waits for that before it starts.
+  sandbox-py2:
+    image: seance-py2
+    build:
+      context: app/sandbox/images
+      dockerfile: py2.Dockerfile
+    command: ["true"]
+    network_mode: none
+    restart: "no"
+
+  sandbox-py3:
+    image: seance-py3
+    build:
+      context: app/sandbox/images
+      dockerfile: py3.Dockerfile
+    command: ["true"]
+    network_mode: none
+    restart: "no"
+
+  sandbox-node:
+    image: seance-node
+    build:
+      context: app/sandbox/images
+      dockerfile: node.Dockerfile
+    command: ["true"]
+    network_mode: none
+    restart: "no"
+
+volumes:
+  mysql_data:
