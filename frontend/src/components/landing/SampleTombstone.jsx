@@ -3,7 +3,6 @@ import { REVEAL_EASE, useScrollReveal } from '../../hooks/useScrollReveal.js';
 import {
   BirthCertificateCard,
   CERTIFICATE_ROW,
-  CounterexamplesCard,
   ReportRow,
   TOMBSTONE_ROW,
   TombstoneCard,
@@ -23,26 +22,6 @@ const ROT = [
   ['print statement', 'wordcount.py:12'],
   ['dict.iteritems()', 'wordcount.py:31'],
   ['Integer / division', 'stats.py:27'],
-];
-
-// Every counterexample the property tests found, including the repaired one.
-const COUNTEREXAMPLES = [
-  {
-    status: 'repaired',
-    title: 'Integer division',
-    input: 'total=7, lines=2',
-    legacy: '3',
-    modern: '3.5',
-    note: 'Fixed with //.',
-  },
-  {
-    status: 'diverged',
-    title: 'Mixed-type sort',
-    input: '["b", 2]',
-    legacy: "[2, 'b']",
-    modern: 'TypeError',
-    note: 'Python 2 sorted numbers before text. Python 3 refuses.',
-  },
 ];
 
 const NAME = 'legacy-wordcount';
@@ -84,12 +63,7 @@ export default function SampleTombstone() {
             rot={ROT}
           />
         </ReportRow>
-        <ReportRow
-          rowRef={certificateRowRef}
-          titleId="sample-certificate-title"
-          {...CERTIFICATE_ROW}
-          extra={<CounterexamplesCard idPrefix={ID} items={COUNTEREXAMPLES} found={2} repaired={1} />}
-        >
+        <ReportRow rowRef={certificateRowRef} titleId="sample-certificate-title" {...CERTIFICATE_ROW}>
           <BirthCertificateCard
             idPrefix={ID}
             name={NAME}
