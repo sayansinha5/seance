@@ -3,8 +3,9 @@ import { ChevronDown, LifeBuoy, LogOut, Settings } from 'lucide-react';
 import { useAuth } from '../../auth/AuthContext.jsx';
 import { useDismiss } from './useDismiss.js';
 
-// Pages that do not exist yet. They are shown, marked "Soon", and do nothing when pressed.
-const SOON_ITEMS = [
+// Pages that do not exist yet. They are shown (dimmed and marked disabled for assistive tech) and do
+// nothing when pressed.
+const PLACEHOLDER_ITEMS = [
   { label: 'Help and Support', Icon: LifeBuoy },
   { label: 'Profile settings', Icon: Settings },
 ];
@@ -75,19 +76,15 @@ export default function UserMenu() {
           </div>
           <hr className="my-2 border-bone/15" />
           <ul className="space-y-0.5">
-            {SOON_ITEMS.map(({ label, Icon }) => (
+            {PLACEHOLDER_ITEMS.map(({ label, Icon }) => (
               <li key={label}>
                 <button
                   type="button"
                   aria-disabled="true"
-                  title="Coming soon"
                   className={`${itemCls} cursor-not-allowed text-bone/70`}
                 >
                   <Icon size={16} aria-hidden="true" className="shrink-0" />
                   <span className="flex-1">{label}</span>
-                  <span className="rounded-full border border-bone/20 px-2 py-0.5 text-[10px] tracking-wider text-bone/60 uppercase">
-                    Soon
-                  </span>
                 </button>
               </li>
             ))}
