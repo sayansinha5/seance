@@ -216,27 +216,46 @@ The three demo corpses hide deliberate legacy traps, such as Python 2 integer di
 
 ### Landing page
 
-_Coming soon._
+![Landing page hero: "Bring dead software back to life" over a graveyard, with the "Summon the dead project" button](screenshots/screenshot01.png)
+
+![Landing page section "Resurrected and Verified": legacy Python 2 code next to the modern Python 3 code, with the changed lines highlighted](screenshots/screenshot13.png)
+
+![Landing page closing call to action: "Bring your dead project back to life"](screenshots/screenshot14.png)
+
+### Register and log in
+
+![Register page](screenshots/screenshot02.png)
+
+![Log in page](screenshots/screenshot03.png)
+
+### Dashboard
+
+![Dashboard with summon counts, average equivalence and recent summons](screenshots/screenshot04.png)
 
 ### Summon
 
-_Coming soon._
+![Summon page: GitHub URL or .zip upload, and the famous dead projects](screenshots/screenshot05.png)
 
-### Autopsy and Behavior Spec
+### Autopsy, Behavior Spec and Verification
 
-_Coming soon._
+![Verification results table and the resurrected code, with a Download ZIP button](screenshots/screenshot08.png)
 
-### Verification
-
-_Coming soon._
+![Summon detail page after the ritual is complete, with the public tombstone link](screenshots/screenshot09.png)
 
 ### Tombstone and Birth Certificate
 
-_Coming soon._
+![Tombstone record: what died and why, with the deprecated APIs found in the Autopsy](screenshots/screenshot10.png)
+
+![Birth Certificate with the Equivalence Score and unit breakdown](screenshots/screenshot11.png)
+
+![Public tombstone page header with the stats and Download Markdown button](screenshots/screenshot12.png)
 
 ### Graveyard
 
-_Coming soon._
+![Summon detail page after the Autopsy: pumpkin progress and the editable Behavior Spec](screenshots/screenshot06.png)
+
+### Public Shareable Report
+![Graveyard listing every summon with its status and equivalence](screenshots/screenshot07.png)
 
 ## Conclusion
 
