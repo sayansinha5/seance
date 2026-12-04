@@ -2,6 +2,8 @@
 
 **Resurrect dead software, and prove it.**
 
+![Landing page hero: "Bring dead software back to life" over a graveyard, with the "Summon the dead project" button](screenshots/screenshot01.png)
+
 A lot of useful software dies because the language version or libraries it was written for are gone. Séance takes such a project (a "corpse"), works out what it does, rewrites it for a modern stack, and then tests the old and new versions against each other.
 
 You summon a project from a public GitHub repository, or a `.zip` upload. Séance then runs it through five stages:
@@ -27,13 +29,6 @@ A public Tombstone (what died and why) and Birth Certificate (what came back, th
 
 
 Summoning and the Graveyard (your list of summons) need an account. Each user sees only their own summons. The Landing page and Tombstone reports are public.
-
-| Route | Access |
-| --- | --- |
-| `/` | Public, static, no API calls |
-| `/login`, `/register` | Signed-out visitors only. A signed-in user is redirected (replace) to the page they came from, or `/summon`. While the session is checked a "Checking your session…" status shows instead of the form. |
-| `/dashboard`, `/summon`, `/graveyard`, `/summons/:id` | Signed-in users; others are sent to `/login` |
-| `/tombstone/:slug` | Public |
 
 ## License
 
