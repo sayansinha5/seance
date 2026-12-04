@@ -41,7 +41,7 @@ export default function ConcludingHero({
   eyebrow = 'Ready when you are',
   title = 'Bring your dead project back to life',
   text = 'Summon a project, review what the Coroner found, and get a public report with an Equivalence Score that shows the new code behaves like the old.',
-  cta = { to: '/summon', label: 'Summon a dead project' },
+  cta = { to: '/register', label: 'Summon a dead project' },
   // An optional line under the button: { text: 'Already have an account?', to, label }.
   secondary = null,
 }) {

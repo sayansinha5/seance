@@ -106,7 +106,7 @@ export default function LandingHero() {
           </p>
           {/* One button, centred under the text. */}
           <div className="mt-8 flex justify-center">
-            <Link to="/login" className={ctaClass}>
+            <Link to="/register" className={ctaClass}>
               Summon the dead project
             </Link>
           </div>
